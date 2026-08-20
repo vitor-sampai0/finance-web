@@ -45,12 +45,13 @@ export function clearSessionCookie(response: NextResponse) {
   });
 }
 
-export function getSessionTokenFromCookies() {
-  return cookies().get(SESSION_COOKIE_NAME)?.value ?? null;
+export async function getSessionTokenFromCookies() {
+  const cookieStore = await cookies();
+  return cookieStore.get(SESSION_COOKIE_NAME)?.value ?? null;
 }
 
 export async function getSessionUser() {
-  const token = getSessionTokenFromCookies();
+  const token = await getSessionTokenFromCookies();
   if (!token) {
     return null;
   }
@@ -94,7 +95,7 @@ export async function requireSessionUser() {
 }
 
 export async function destroyCurrentSession() {
-  const token = getSessionTokenFromCookies();
+  const token = await getSessionTokenFromCookies();
   if (!token) {
     return;
   }

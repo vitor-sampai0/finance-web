@@ -25,9 +25,19 @@ type FinanceSheetProps = {
   month: string;
 };
 
-const emptyForm = {
+const emptyForm: {
+  id: string;
+  transactionType: "INCOME" | "EXPENSE";
+  description: string;
+  amount: string;
+  date: string;
+  paymentMethod: string;
+  categoryId: string;
+  isFixed: boolean;
+  isRecurring: boolean;
+} = {
   id: "",
-  transactionType: "EXPENSE" as const,
+  transactionType: "EXPENSE",
   description: "",
   amount: "",
   date: new Date().toISOString().slice(0, 10),

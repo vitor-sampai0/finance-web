@@ -116,7 +116,7 @@ export function FinanceDashboard({ initialMonth, initialData }: DashboardProps) 
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="label" />
                 <YAxis />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Legend />
                 <Bar dataKey="income" fill="#22c55e" name="Receita" radius={[8, 8, 0, 0]} />
                 <Bar dataKey="expenses" fill="#ef4444" name="Despesas" radius={[8, 8, 0, 0]} />
@@ -135,7 +135,7 @@ export function FinanceDashboard({ initialMonth, initialData }: DashboardProps) 
                     <Cell key={entry.id} fill={pieColors[index % pieColors.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>
@@ -152,7 +152,7 @@ export function FinanceDashboard({ initialMonth, initialData }: DashboardProps) 
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="label" />
                 <YAxis />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Legend />
                 <Line type="monotone" dataKey="balance" stroke="#0ea5e9" strokeWidth={3} />
               </LineChart>
